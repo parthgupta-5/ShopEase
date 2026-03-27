@@ -1,0 +1,74 @@
+.page {
+  background: #f6f6f6;
+  min-height: calc(100vh - 60px);
+  padding: 36px 0 80px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.count {
+  font-size: 0.88rem;
+  color: #888;
+}
+
+/* Category Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 7px 16px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 99px;
+  background: #fff;
+  color: #555;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  border-color: #111;
+  color: #111;
+}
+
+.tab.activeTab {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 28px;
+}

@@ -1,0 +1,52 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 0 12px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.wrapper:focus-within {
+  border-color: #111;
+}
+
+.icon {
+  color: #888;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #111;
+  padding: 10px 0;
+  width: 100%;
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: #aaa;
+}
+
+.clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.clear:hover {
+  color: #111;
+}
