@@ -14,7 +14,7 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const { addToCart, isInCart, getItemQuantity } = useCart();
+  const { addToCart, isInCart, updateQuantity, getItemQuantity } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlistContext();
 
   useEffect(() => {
@@ -86,13 +86,32 @@ const ProductDetails = () => {
             <p className={styles.description}>{product.description}</p>
 
             <div className={styles.actions}>
-              {/* addToCart called directly — no business logic here */}
-              <button
-                className={`${styles.addBtn} ${inCart ? styles.inCart : ''}`}
-                onClick={() => addToCart(product)}
-              >
-                {inCart ? `In Cart (${qty}) — Add Another` : 'Add to Cart'}
-              </button>
+              {inCart ? (
+                <div className={styles.qtyRow}>
+                  <button
+                    onClick={() => updateQuantity(product.id, qty - 1)}
+                    className={styles.qtyBtn}
+                    aria-label="Decrease"
+                  >
+                    −
+                  </button>
+                  <span className={styles.qty}>{qty}</span>
+                  <button
+                    onClick={() => updateQuantity(product.id, qty + 1)}
+                    className={styles.qtyBtn}
+                    aria-label="Increase"
+                  >
+                    +
+                  </button>
+                </div>
+              ) : (
+                <button
+                  className={styles.addBtn}
+                  onClick={() => addToCart(product)}
+                >
+                  Add to Cart
+                </button>
+              )}
 
               <button
                 className={styles.wishBtn}

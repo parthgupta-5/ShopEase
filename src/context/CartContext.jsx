@@ -50,17 +50,14 @@ const cartReducer = (state, action) => {
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, dispatch] = useReducer(cartReducer, []);
-
-  // Load from localStorage on mount
-  useEffect(() => {
+  const [cartItems, dispatch] = useReducer(cartReducer, [], () => {
     try {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
-      if (stored) dispatch({ type: ACTIONS.LOAD_CART, payload: JSON.parse(stored) });
+      return stored ? JSON.parse(stored) : [];
     } catch {
-      // ignore
+      return [];
     }
-  }, []);
+  });
 
   // Persist to localStorage on every change
   useEffect(() => {

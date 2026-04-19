@@ -10,11 +10,36 @@
   padding: 0 24px;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
 .title {
   font-size: 1.6rem;
   font-weight: 800;
   color: #111;
-  margin-bottom: 28px;
+  margin: 0;
+}
+
+.clearBtn {
+  background: none;
+  border: 1px solid #ccc;
+  color: #888;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.clearBtn:hover {
+  border-color: #111;
+  color: #111;
 }
 
 .grid {

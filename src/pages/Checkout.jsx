@@ -11,6 +11,7 @@ import styles from './Checkout.module.css';
 const schema = yup.object({
   name: yup.string().required('Full name is required'),
   email: yup.string().email('Invalid email address').required('Email is required'),
+  phone: yup.string().required('Phone number is required').matches(/^[0-9+\-\s()]+$/, 'Invalid phone number'),
   address: yup.string().required('Address is required'),
   city: yup.string().required('City is required'),
   zip: yup.string().required('ZIP code is required'),
@@ -79,6 +80,17 @@ const Checkout = () => {
                 placeholder="parth@example.com"
               />
               {errors.email && <span className={styles.error}>{errors.email.message}</span>}
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label}>Phone Number</label>
+              <input
+                {...register('phone')}
+                type="tel"
+                className={`${styles.input} ${errors.phone ? styles.inputError : ''}`}
+                placeholder="+91 98765 43210"
+              />
+              {errors.phone && <span className={styles.error}>{errors.phone.message}</span>}
             </div>
 
             <div className={styles.field}>

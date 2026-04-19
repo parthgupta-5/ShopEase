@@ -4,17 +4,14 @@ const WISHLIST_KEY = 'ecommerce_wishlist';
 
 // Manages wishlist state with localStorage persistence
 const useWishlist = () => {
-  const [wishlistItems, setWishlistItems] = useState([]);
-
-  // Load from localStorage on mount
-  useEffect(() => {
+  const [wishlistItems, setWishlistItems] = useState(() => {
     try {
       const stored = localStorage.getItem(WISHLIST_KEY);
-      if (stored) setWishlistItems(JSON.parse(stored));
+      return stored ? JSON.parse(stored) : [];
     } catch {
-      // ignore corrupt data
+      return [];
     }
-  }, []);
+  });
 
   // Save to localStorage whenever wishlist changes
   useEffect(() => {
@@ -43,12 +40,17 @@ const useWishlist = () => {
     }
   };
 
+  const clearWishlist = () => {
+    setWishlistItems([]);
+  };
+
   return {
     wishlistItems,
     addToWishlist,
     removeFromWishlist,
     isInWishlist,
     toggleWishlist,
+    clearWishlist,
   };
 };
 

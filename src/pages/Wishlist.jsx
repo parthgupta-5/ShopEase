@@ -5,7 +5,7 @@ import { formatPrice } from '../utils/helpers';
 import styles from './Wishlist.module.css';
 
 const Wishlist = () => {
-  const { wishlistItems, removeFromWishlist } = useWishlistContext();
+  const { wishlistItems, removeFromWishlist, clearWishlist } = useWishlistContext();
   const { addToCart, isInCart } = useCart();
 
   if (wishlistItems.length === 0) {
@@ -24,7 +24,10 @@ const Wishlist = () => {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Wishlist ({wishlistItems.length})</h1>
+        <div className={styles.header}>
+          <h1 className={styles.title}>Wishlist ({wishlistItems.length})</h1>
+          <button className={styles.clearBtn} onClick={clearWishlist}>Clear All</button>
+        </div>
 
         <div className={styles.grid}>
           {wishlistItems.map((product) => (
